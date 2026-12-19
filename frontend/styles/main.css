@@ -1,0 +1,362 @@
+/* OG UTILITIES Enterprise UI Theme
+   Colors: Deep Navy (#061024 / #0B192C), Electric Blue (#00A8FF),
+           Energy Green (#00D285), Crisp White (#F8FAFC), Light Grey (#94A3B8)
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap');
+
+:root {
+    --og-navy-deep: #061024;
+    --og-navy-card: rgba(11, 25, 48, 0.84);
+    --og-navy-input: rgba(16, 35, 66, 0.88);
+    --og-electric-blue: #00A8FF;
+    --og-energy-green: #00D285;
+    --og-white: #F8FAFC;
+    --og-grey: #94A3B8;
+    --og-border: rgba(56, 189, 248, 0.22);
+    --og-danger: #F87171;
+}
+
+/* Hide default Streamlit chrome */
+#MainMenu,
+footer,
+[data-testid="stToolbar"],
+[data-testid="stDecoration"],
+[data-testid="stStatusWidget"],
+[data-testid="stSidebar"],
+[data-testid="stSidebarNav"],
+button[title="View fullscreen"] {
+    display: none !important;
+}
+
+[data-testid="stHeader"] {
+    background: transparent !important;
+    height: 0 !important;
+}
+
+html, body, [class*="css"] {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--og-white);
+}
+
+.block-container {
+    padding-top: 1.5rem !important;
+    padding-bottom: 2.5rem !important;
+    max-width: 1180px !important;
+}
+
+/* Brand Header */
+.og-brand-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 1.25rem;
+}
+
+.og-brand-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 6px;
+}
+
+.og-brand-logo {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    object-fit: cover;
+    border: 1.5px solid rgba(0, 168, 255, 0.45);
+    box-shadow: 0 0 22px rgba(0, 168, 255, 0.28);
+}
+
+.og-brand-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2.05rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #FFFFFF;
+    line-height: 1.1;
+}
+
+.og-brand-title span {
+    background: linear-gradient(90deg, #00A8FF 0%, #00D285 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.og-brand-tagline {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: #CBD5E1;
+    letter-spacing: 0.02em;
+    margin-top: 2px;
+}
+
+/* Glassmorphic Auth Card */
+.og-auth-card-header {
+    background: linear-gradient(160deg, rgba(13, 30, 58, 0.90) 0%, rgba(7, 18, 38, 0.92) 100%);
+    border: 1px solid rgba(0, 168, 255, 0.26);
+    border-bottom: none;
+    border-radius: 18px 18px 0 0;
+    padding: 1.65rem 1.85rem 0.9rem 1.85rem;
+    box-shadow: 0 18px 45px rgba(2, 8, 23, 0.55);
+    backdrop-filter: blur(16px);
+}
+
+/* Style Streamlit form container to seamlessly continue the glass card */
+[data-testid="stForm"] {
+    background: linear-gradient(160deg, rgba(13, 30, 58, 0.90) 0%, rgba(7, 18, 38, 0.92) 100%) !important;
+    border: 1px solid rgba(0, 168, 255, 0.26) !important;
+    border-top: none !important;
+    border-radius: 0 0 18px 18px !important;
+    padding: 0.5rem 1.85rem 1.75rem 1.85rem !important;
+    box-shadow: 0 24px 50px rgba(2, 8, 23, 0.65) !important;
+    backdrop-filter: blur(16px);
+}
+
+.og-portal-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #38BDF8;
+    background: rgba(0, 168, 255, 0.12);
+    border: 1px solid rgba(0, 168, 255, 0.35);
+    margin-bottom: 0.75rem;
+}
+
+.og-card-heading {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: #FFFFFF !important;
+    margin: 0 0 0.3rem 0;
+}
+
+.og-card-sub {
+    font-size: 0.9rem;
+    color: var(--og-grey);
+    margin: 0;
+}
+
+/* Hide Streamlit input instructions ("Press Enter to submit form • 0/255") */
+[data-testid="InputInstructions"],
+[data-testid="stTextInput"] [data-testid="InputInstructions"] {
+    display: none !important;
+}
+
+/* Enhanced Enterprise Input Fields (distinct left-accent & frosted depth) */
+[data-testid="stTextInput"] label p {
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase !important;
+    color: #CBD5E1 !important;
+}
+
+[data-testid="stTextInput"] div[data-testid="stTextInputRootElement"],
+[data-testid="stTextInput"] div[data-testid="stTextInputRootElement"] > div,
+[data-testid="stTextInput"] div[data-baseweb="input"],
+[data-testid="stTextInput"] div[data-baseweb="base-input"],
+[data-testid="stTextInput"] div[data-baseweb="base-input"] > div {
+    background-color: #102342 !important;
+    background: #102342 !important;
+}
+
+[data-testid="stTextInput"] div[data-baseweb="input"] {
+    border: 1px solid rgba(56, 189, 248, 0.28) !important;
+    border-left: 3.5px solid var(--og-electric-blue) !important;
+    border-radius: 10px !important;
+    transition: all 0.22s ease !important;
+    box-shadow: inset 0 2px 6px rgba(2, 8, 23, 0.45) !important;
+    overflow: hidden !important;
+}
+
+[data-testid="stTextInput"] div[data-baseweb="input"]:focus-within,
+[data-testid="stTextInput"] div[data-baseweb="input"]:focus-within div[data-baseweb="base-input"],
+[data-testid="stTextInput"] div[data-baseweb="input"]:focus-within input {
+    background-color: #142C52 !important;
+    background: #142C52 !important;
+}
+
+[data-testid="stTextInput"] div[data-baseweb="input"]:focus-within {
+    border-color: var(--og-energy-green) !important;
+    border-left: 3.5px solid var(--og-energy-green) !important;
+    box-shadow: 0 0 0 3px rgba(0, 210, 133, 0.16), inset 0 2px 6px rgba(2, 8, 23, 0.45) !important;
+}
+
+[data-testid="stTextInput"] input {
+    background-color: #102342 !important;
+    background: #102342 !important;
+    color: #F8FAFC !important;
+    -webkit-text-fill-color: #F8FAFC !important;
+    caret-color: #00D285 !important;
+    font-size: 0.95rem !important;
+    padding: 0.62rem 0.75rem !important;
+}
+
+[data-testid="stTextInput"] input:-webkit-autofill,
+[data-testid="stTextInput"] input:-webkit-autofill:hover,
+[data-testid="stTextInput"] input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #F8FAFC !important;
+    -webkit-box-shadow: 0 0 0px 1000px #102342 inset !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+[data-testid="stTextInput"] button {
+    background-color: transparent !important;
+    background: transparent !important;
+    color: #94A3B8 !important;
+    border: none !important;
+}
+
+[data-testid="stTextInput"] button:hover {
+    color: #38BDF8 !important;
+}
+
+/* Primary CTA Buttons */
+div[data-testid="stFormSubmitButton"] > button,
+.og-primary-btn button {
+    width: 100% !important;
+    background: linear-gradient(95deg, #0077FF 0%, #00A8FF 52%, #00D285 100%) !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+    font-size: 0.96rem !important;
+    letter-spacing: 0.03em !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 0.68rem 1.25rem !important;
+    box-shadow: 0 8px 22px rgba(0, 168, 255, 0.28) !important;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease !important;
+}
+
+div[data-testid="stFormSubmitButton"] > button:hover,
+.og-primary-btn button:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 12px 28px rgba(0, 210, 133, 0.32) !important;
+    filter: brightness(1.06) !important;
+}
+
+/* Secondary / Link-style Buttons */
+div[data-testid="stButton"] > button {
+    background: rgba(15, 31, 58, 0.75) !important;
+    color: #E2E8F0 !important;
+    border: 1px solid rgba(56, 189, 248, 0.28) !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+    transition: all 0.2s ease !important;
+}
+
+div[data-testid="stButton"] > button:hover {
+    border-color: var(--og-electric-blue) !important;
+    color: #FFFFFF !important;
+    background: rgba(0, 168, 255, 0.16) !important;
+}
+
+/* Password Strength Meter */
+.og-pw-box {
+    background: rgba(7, 17, 36, 0.72);
+    border: 1px solid rgba(56, 189, 248, 0.18);
+    border-radius: 10px;
+    padding: 0.75rem 0.95rem;
+    margin: 0.35rem 0 0.75rem 0;
+}
+
+.og-pw-bar-track {
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.2);
+    overflow: hidden;
+    margin: 0.4rem 0 0.55rem 0;
+}
+
+.og-pw-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 12px;
+    font-size: 0.77rem;
+}
+
+/* Status Banners */
+.og-banner {
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin: 0.65rem 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.og-banner-success {
+    background: rgba(0, 210, 133, 0.14);
+    border: 1px solid rgba(0, 210, 133, 0.45);
+    color: #6EE7B7;
+}
+
+.og-banner-error {
+    background: rgba(239, 68, 68, 0.14);
+    border: 1px solid rgba(248, 113, 113, 0.45);
+    color: #FCA5A5;
+}
+
+.og-banner-info {
+    background: rgba(0, 168, 255, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.42);
+    color: #BAE6FD;
+}
+
+/* Dashboard Topbar & Cards */
+.og-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(10, 23, 46, 0.88);
+    border: 1px solid rgba(0, 168, 255, 0.28);
+    border-radius: 16px;
+    padding: 0.9rem 1.4rem;
+    margin-bottom: 1.4rem;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 12px 32px rgba(2, 8, 23, 0.45);
+}
+
+.og-hero-card {
+    background: linear-gradient(135deg, rgba(11, 27, 54, 0.90) 0%, rgba(7, 20, 42, 0.92) 100%);
+    border: 1px solid rgba(0, 168, 255, 0.30);
+    border-radius: 20px;
+    padding: 2.1rem 2.2rem;
+    margin-bottom: 1.4rem;
+    box-shadow: 0 20px 50px rgba(2, 8, 23, 0.55);
+    backdrop-filter: blur(14px);
+}
+
+.og-feature-card {
+    background: rgba(12, 28, 56, 0.84);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    border-radius: 16px;
+    padding: 1.35rem 1.45rem;
+    height: 100%;
+    backdrop-filter: blur(12px);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.og-feature-card:hover {
+    border-color: rgba(0, 210, 133, 0.48);
+    transform: translateY(-2px);
+}
+
+.og-footer {
+    text-align: center;
+    font-size: 0.78rem;
+    color: #94A3B8;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+}
