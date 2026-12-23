@@ -33,7 +33,7 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
     return _password_hasher.verify(plain_password, hashed_password)
 
 
-def create_access_token(user_id: int, extra_claims: Dict[str, Any] | None = None) -> str:
+def create_access_token(user_id: str, extra_claims: Dict[str, Any] | None = None) -> str:
     """Generate a signed JWT access token with sub, iat, and exp claims."""
     now = datetime.now(timezone.utc)
     expire = now + timedelta(minutes=settings.jwt_access_token_expire_minutes)

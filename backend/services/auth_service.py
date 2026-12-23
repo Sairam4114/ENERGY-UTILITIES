@@ -2,6 +2,7 @@
 
 import logging
 import re
+import secrets
 
 from fastapi import HTTPException, status
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
@@ -14,6 +15,19 @@ from backend.schemas.auth_schema import LoginRequest, RegisterRequest
 logger = logging.getLogger(__name__)
 
 MOBILE_PATTERN = re.compile(r"^[6-9]\d{9}$")
+
+
+def generate_unique_user_id(db: Session) -> str:
+    """Generate a unique user_id in the format OG-XXXXXX (6-digit random number)."""
+    for _ in range(20):
+        candidate = f"OG-{secrets.randbelow(900000) + 100000}"
+        exists = db.query(User.user_id).filter(User.user_id == candidate).first()
+        if exists is None:
+            return candidate
+    raise HTTPException(
+        status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+        detail="Unable to allocate a unique user ID. Please try again.",
+    )
 
 
 def register_user(db: Session, payload: RegisterRequest) -> User:
@@ -35,6 +49,7 @@ def register_user(db: Session, payload: RegisterRequest) -> User:
         )
 
     new_user = User(
+        user_id=generate_unique_user_id(db),
         full_name=payload.full_name,
         email=payload.email,
         mobile_number=payload.mobile_number,
@@ -46,7 +61,7 @@ def register_user(db: Session, payload: RegisterRequest) -> User:
         db.add(new_user)
         db.commit()
         db.refresh(new_user)
-        logger.info("New user registered successfully: user_id=%s", new_user.id)
+        logger.info("New user registered successfully: user_id=%s", new_user.user_id)
         return new_user
     except IntegrityError as exc:
         db.rollback()
@@ -88,13 +103,13 @@ def authenticate_user(db: Session, payload: LoginRequest) -> tuple[str, User]:
         )
 
     if not user.is_active:
-        logger.warning("Inactive account login attempt: user_id=%s", user.id)
+        logger.warning("Inactive account login attempt: user_id=%s", user.user_id)
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Your account is inactive. Please contact OG UTILITIES support.",
         )
 
-    access_token = create_access_token(user_id=user.id)
+    access_token = create_access_token(user_id=user.user_id)
     token_preview = (
         f"{access_token[:12]}...{access_token[-8:]}"
         if len(access_token) > 20
@@ -102,7 +117,7 @@ def authenticate_user(db: Session, payload: LoginRequest) -> tuple[str, User]:
     )
     logger.info(
         "User authenticated successfully: user_id=%s | jwt=%s",
-        user.id,
+        user.user_id,
         token_preview,
     )
     return access_token, user

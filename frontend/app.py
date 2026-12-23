@@ -12,8 +12,11 @@ if str(FRONTEND_DIR) not in sys.path:
 
 from components.ui_components import apply_theme_and_background  # noqa: E402
 from config import APP_NAME, LOGO_PATH  # noqa: E402
+from pages.coming_soon import render_coming_soon_page  # noqa: E402
 from pages.dashboard import render_dashboard_page  # noqa: E402
 from pages.login import render_login_page  # noqa: E402
+from pages.plans import render_plans_page  # noqa: E402
+from pages.profile import render_profile_page  # noqa: E402
 from pages.register import render_register_page  # noqa: E402
 
 st.set_page_config(
@@ -50,6 +53,14 @@ def main() -> None:
         render_register_page()
     elif page == "dashboard":
         render_dashboard_page()
+    elif page == "plans":
+        render_plans_page()
+    elif page == "usage":
+        render_coming_soon_page("Usage", "usage")
+    elif page == "rewards":
+        render_coming_soon_page("Rewards", "rewards")
+    elif page == "profile":
+        render_profile_page()
     else:
         render_login_page()
 

@@ -82,7 +82,7 @@ class LoginRequest(BaseModel):
 class RegisteredUserData(BaseModel):
     """User summary returned after successful registration."""
 
-    user_id: int
+    user_id: str
     full_name: str
     email: EmailStr
 
@@ -98,7 +98,7 @@ class RegisterResponse(BaseModel):
 class LoginUserData(BaseModel):
     """Authenticated user basic info returned in login response."""
 
-    id: int
+    user_id: str
     full_name: str
     email: EmailStr
 
@@ -122,7 +122,7 @@ class LoginResponse(BaseModel):
 class UserProfileData(BaseModel):
     """Authenticated user profile details."""
 
-    id: int
+    user_id: str
     full_name: str
     email: EmailStr
     mobile_number: str

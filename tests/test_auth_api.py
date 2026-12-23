@@ -78,6 +78,9 @@ class TestRegistrationAPI:
         assert body["message"] == "User registered successfully"
         assert body["data"]["full_name"] == "Sairam"
         assert body["data"]["email"] == "sairam@example.com"
+        assert body["data"]["user_id"].startswith("OG-")
+        assert len(body["data"]["user_id"]) == 9
+        assert body["data"]["user_id"][3:].isdigit()
         assert "password" not in body["data"]
         assert "password_hash" not in body["data"]
 
@@ -210,7 +213,7 @@ class TestJWTAuthorization:
         past = datetime.now(timezone.utc) - timedelta(minutes=10)
         expired_token = jwt.encode(
             {
-                "sub": "1",
+                "sub": "OG-123456",
                 "iat": int((past - timedelta(minutes=30)).timestamp()),
                 "exp": int(past.timestamp()),
                 "type": "access",

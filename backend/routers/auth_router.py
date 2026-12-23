@@ -40,7 +40,7 @@ def register(
         success=True,
         message="User registered successfully",
         data=RegisteredUserData(
-            user_id=user.id,
+            user_id=user.user_id,
             full_name=user.full_name,
             email=user.email,
         ),
@@ -66,7 +66,7 @@ def login(
             access_token=access_token,
             token_type="bearer",
             user=LoginUserData(
-                id=user.id,
+                user_id=user.user_id,
                 full_name=user.full_name,
                 email=user.email,
             ),
@@ -88,7 +88,7 @@ def get_me(
         success=True,
         message="User profile retrieved successfully",
         data=UserProfileData(
-            id=current_user.id,
+            user_id=current_user.user_id,
             full_name=current_user.full_name,
             email=current_user.email,
             mobile_number=current_user.mobile_number,

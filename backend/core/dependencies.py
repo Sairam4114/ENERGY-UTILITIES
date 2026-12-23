@@ -30,7 +30,9 @@ def get_current_user(
 
     try:
         payload = decode_access_token(credentials.credentials)
-        user_id = int(payload["sub"])
+        user_id = str(payload["sub"]).strip()
+        if not user_id:
+            raise ValueError("Missing subject")
     except (TokenError, ValueError, KeyError) as exc:
         detail = exc.message if isinstance(exc, TokenError) else "Invalid authentication token."
         raise HTTPException(
@@ -39,7 +41,7 @@ def get_current_user(
             headers={"WWW-Authenticate": "Bearer"},
         ) from exc
 
-    user = db.query(User).filter(User.id == user_id).first()
+    user = db.query(User).filter(User.user_id == user_id).first()
     if user is None:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
@@ -53,5 +55,5 @@ def get_current_user(
             detail="Your account is inactive. Please contact OG UTILITIES support.",
         )
 
-    logger.info("JWT verified for user_id=%s (exp=%s)", user.id, payload.get("exp"))
+    logger.info("JWT verified for user_id=%s (exp=%s)", user.user_id, payload.get("exp"))
     return user

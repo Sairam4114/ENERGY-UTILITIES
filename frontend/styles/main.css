@@ -360,3 +360,83 @@ div[data-testid="stButton"] > button:hover {
     padding-top: 1rem;
     border-top: 1px solid rgba(148, 163, 184, 0.14);
 }
+
+/* Header Navigation Menu Chips */
+.st-key-nav_home_btn button,
+.st-key-nav_plans_btn button,
+.st-key-nav_usage_btn button,
+.st-key-nav_rewards_btn button,
+.st-key-nav_profile_chip_btn button {
+    border-radius: 999px !important;
+    font-size: 0.84rem !important;
+    padding: 0.42rem 0.75rem !important;
+}
+
+.st-key-nav_plans_btn button {
+    background: rgba(0, 168, 255, 0.16) !important;
+    border: 1px solid rgba(56, 189, 248, 0.48) !important;
+    color: #38BDF8 !important;
+}
+
+.st-key-nav_plans_btn button:hover {
+    background: rgba(0, 168, 255, 0.28) !important;
+    color: #FFFFFF !important;
+}
+
+.st-key-nav_usage_btn button {
+    background: rgba(0, 210, 133, 0.15) !important;
+    border: 1px solid rgba(52, 211, 153, 0.45) !important;
+    color: #34D399 !important;
+}
+
+.st-key-nav_usage_btn button:hover {
+    background: rgba(0, 210, 133, 0.28) !important;
+    color: #FFFFFF !important;
+}
+
+.st-key-nav_rewards_btn button {
+    background: rgba(251, 191, 36, 0.15) !important;
+    border: 1px solid rgba(251, 191, 36, 0.45) !important;
+    color: #FCD34D !important;
+}
+
+.st-key-nav_rewards_btn button:hover {
+    background: rgba(251, 191, 36, 0.28) !important;
+    color: #FFFFFF !important;
+}
+
+.st-key-nav_profile_chip_btn button {
+    background: rgba(30, 58, 138, 0.42) !important;
+    border: 1px solid rgba(147, 197, 253, 0.42) !important;
+    color: #F8FAFC !important;
+    font-weight: 600 !important;
+}
+
+.st-key-nav_profile_chip_btn button:hover {
+    background: rgba(37, 99, 235, 0.45) !important;
+    border-color: #38BDF8 !important;
+}
+
+.st-key-profile_logout_btn button {
+    background: rgba(239, 68, 68, 0.16) !important;
+    border: 1px solid rgba(248, 113, 113, 0.45) !important;
+    color: #FCA5A5 !important;
+}
+
+.st-key-profile_logout_btn button:hover {
+    background: rgba(239, 68, 68, 0.30) !important;
+    color: #FFFFFF !important;
+}
+
+.st-key-subscribe_plans_btn button {
+    background: linear-gradient(95deg, #0077FF 0%, #00A8FF 52%, #00D285 100%) !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+    border: none !important;
+    box-shadow: 0 8px 22px rgba(0, 168, 255, 0.28) !important;
+}
+
+.st-key-subscribe_plans_btn button:disabled {
+    opacity: 0.45 !important;
+    box-shadow: none !important;
+}

@@ -84,3 +84,10 @@ Run the FastAPI authentication & JWT authorization test suite:
 ```powershell
 pytest -v
 ```
+
+
+# Test Login #
+
+user1:
+sairam.y@gmail.com
+Test@1234

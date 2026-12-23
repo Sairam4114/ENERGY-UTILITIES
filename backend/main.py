@@ -15,6 +15,7 @@ from backend.config import get_settings
 from backend.core.logging_config import setup_logging
 from backend.database import check_db_connection, init_db
 from backend.routers.auth_router import router as auth_router
+from backend.routers.plan_router import router as plan_router
 
 settings = get_settings()
 setup_logging(settings.log_level)
@@ -187,6 +188,7 @@ async def global_exception_handler(request: Request, exc: Exception) -> JSONResp
 
 
 app.include_router(auth_router)
+app.include_router(plan_router)
 
 
 @app.get("/health", tags=["System"], summary="API and database health check")
